@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Login-Seite</title>
+    <link rel="stylesheet" href="style.css?v=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            $.ajax({
+                url: "inc/login.php",
+                method: "GET",
+                data: {
+                    "username": username,
+                    "password": password
+                },
+                dataType: "text",
+              success: function(response){
+                 response = response.trim();
+                if (response === 'admin' || response === 'user') {
+                     window.location.href = 'dashboard.php';
+            } else {
+                alert('Login fehlgeschlagen. Bitte überprüfen Sie Ihre Anmeldedaten.');
+            }
+            },
+                error: function(xhr, status, error) {
+                    console.error("Fehler:", status, error);
+                }
+            });
+ }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form onsubmit="login(event)">
+            <label for="username">Benutzername:</label><br>
+            <input type="text" id="username" name="username"><br><br>
+
+            <label for="password">Passwort:</label><br>
+            <div class="pw-container">
+                <input type="password" id="password" name="password">
+            </div><br>
+
+            <input type="submit" value="Einloggen">
+        </form>
+    </div>
+</body>
+</html>
